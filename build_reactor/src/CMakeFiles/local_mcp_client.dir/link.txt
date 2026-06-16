@@ -1,0 +1,2 @@
+/usr/bin/ar qc liblocal_mcp_client.a CMakeFiles/local_mcp_client.dir/agent/OpenAIModelRouter.cpp.o CMakeFiles/local_mcp_client.dir/agent/ToolSemanticSelector.cpp.o CMakeFiles/local_mcp_client.dir/client/HttpMcpClient.cpp.o CMakeFiles/local_mcp_client.dir/client/McpClientFactory.cpp.o CMakeFiles/local_mcp_client.dir/client/StdioMcpClient.cpp.o CMakeFiles/local_mcp_client.dir/client/TcpMcpClient.cpp.o
+/usr/bin/ranlib liblocal_mcp_client.a

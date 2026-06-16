@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -shared  -o filesystem.so CMakeFiles/local_mcp_plugin_filesystem.dir/DynamicPluginEntry.cpp.o CMakeFiles/local_mcp_plugin_filesystem.dir/FileReadService.cpp.o CMakeFiles/local_mcp_plugin_filesystem.dir/FileSearchService.cpp.o CMakeFiles/local_mcp_plugin_filesystem.dir/FileSystemPlugin.cpp.o 

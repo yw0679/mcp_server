@@ -1,0 +1,11 @@
+# Build directory
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets
+.env.local

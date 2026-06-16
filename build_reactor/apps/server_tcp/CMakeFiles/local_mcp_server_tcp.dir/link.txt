@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/local_mcp_server_tcp.dir/main.cpp.o -o local_mcp_server_tcp  ../../src/liblocal_mcp_core.a -ldl 

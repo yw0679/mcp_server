@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -shared  -o calculator.so CMakeFiles/local_mcp_plugin_calculator.dir/CalculatorPlugin.cpp.o CMakeFiles/local_mcp_plugin_calculator.dir/DynamicPluginEntry.cpp.o 
