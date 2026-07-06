@@ -15,6 +15,8 @@ struct ToolDefinition {
     std::string name;
     std::string description;
     nlohmann::json input_schema;
+    std::string category;
+    std::vector<std::string> keywords;
 };
 
 struct ToolCallResult {

@@ -14,6 +14,10 @@ namespace local_mcp {
 struct ServerOptions {
     bool add_test_tools = false;
     bool dump_tools_json = false;
+    bool print_version = false;
+    std::string config_path;
+    std::string plugins_dir;
+    std::string log_level = "info";
 };
 
 bool ParseServerOptions(int argc,
@@ -28,6 +32,7 @@ bool RegisterPlugins(PluginRegistry& registry,
                      std::string& error_message);
 
 nlohmann::json BuildToolInventoryJson(const PluginRegistry& registry);
+std::string GetServerVersionString();
 
 }  // namespace local_mcp
 

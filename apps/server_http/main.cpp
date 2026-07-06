@@ -71,6 +71,11 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    if (options.print_version) {
+        std::cout << local_mcp::GetServerVersionString() << "\n";
+        return 0;
+    }
+
     local_mcp::ApplyRuntimeEnvironment(options);
 
     local_mcp::PluginRegistry registry;
@@ -94,6 +99,10 @@ int main(int argc, char** argv) {
         response.set_content(
             "local_mcp HTTP server is running.\nUse POST /mcp for JSON-RPC requests.\n",
             "text/plain; charset=utf-8");
+    });
+
+    server.Get("/healthz", [](const httplib::Request&, httplib::Response& response) {
+        response.set_content("{\"status\":\"ok\"}", "application/json; charset=utf-8");
     });
 
     server.Get("/mcp", [](const httplib::Request&, httplib::Response& response) {

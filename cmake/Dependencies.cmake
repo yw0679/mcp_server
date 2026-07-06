@@ -43,3 +43,24 @@ function(local_mcp_enable_dynamic_plugin_runtime target_name)
         )
     endforeach()
 endfunction()
+
+function(local_mcp_apply_defaults target_name)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options("${target_name}" PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+        )
+        if(LOCAL_MCP_WARNINGS_AS_ERRORS)
+            target_compile_options("${target_name}" PRIVATE -Werror)
+        endif()
+        if(LOCAL_MCP_ENABLE_ASAN)
+            target_compile_options("${target_name}" PRIVATE -fsanitize=address -fno-omit-frame-pointer)
+            target_link_options("${target_name}" PRIVATE -fsanitize=address)
+        endif()
+        if(LOCAL_MCP_ENABLE_UBSAN)
+            target_compile_options("${target_name}" PRIVATE -fsanitize=undefined -fno-omit-frame-pointer)
+            target_link_options("${target_name}" PRIVATE -fsanitize=undefined)
+        endif()
+    endif()
+endfunction()

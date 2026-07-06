@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/local_mcp_chat_cli.dir/main.cpp.o -o local_mcp_chat_cli  -Wl,-rpath,"\$ORIGIN:/home/celeste/codexProject/mcp_server/third_party/cpp-httplib/lib" ../../src/liblocal_mcp_client.a ../../src/liblocal_mcp_core.a -ldl ../../../third_party/cpp-httplib/lib/libcpp-httplib.so.0.10.3 

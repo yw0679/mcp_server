@@ -1,2 +1,0 @@
-/usr/bin/ar qc liblocal_mcp_core.a CMakeFiles/local_mcp_core.dir/core/DynamicToolPluginLoader.cpp.o CMakeFiles/local_mcp_core.dir/core/PluginRegistry.cpp.o CMakeFiles/local_mcp_core.dir/core/ServerRuntime.cpp.o CMakeFiles/local_mcp_core.dir/mcp/McpRequestHandler.cpp.o CMakeFiles/local_mcp_core.dir/transport/TcpFraming.cpp.o CMakeFiles/local_mcp_core.dir/transport/TcpReactorServer.cpp.o
-/usr/bin/ranlib liblocal_mcp_core.a

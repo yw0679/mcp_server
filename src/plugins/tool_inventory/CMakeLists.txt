@@ -14,3 +14,5 @@ set_target_properties(local_mcp_plugin_tool_inventory PROPERTIES
     PREFIX ""
     OUTPUT_NAME "tool_inventory"
 )
+local_mcp_apply_defaults(local_mcp_plugin_tool_inventory)
+install(TARGETS local_mcp_plugin_tool_inventory LIBRARY DESTINATION plugins)

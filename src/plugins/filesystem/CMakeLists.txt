@@ -16,3 +16,5 @@ set_target_properties(local_mcp_plugin_filesystem PROPERTIES
     PREFIX ""
     OUTPUT_NAME "filesystem"
 )
+local_mcp_apply_defaults(local_mcp_plugin_filesystem)
+install(TARGETS local_mcp_plugin_filesystem LIBRARY DESTINATION plugins)

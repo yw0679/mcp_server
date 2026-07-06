@@ -1,6 +1,6 @@
 // 工具语义检索器的私有接口。
 // 该头文件声明基于 embedding 的工具索引与 Top-K 检索能力，
-// 只供 OpenAIModelRouter 内部复用，不直接暴露给外部模块。
+// 供设备侧工具筛选模块内部复用，不直接暴露给外部模块。
 #ifndef LOCAL_MCP_AGENT_TOOL_SEMANTIC_SELECTOR_H
 #define LOCAL_MCP_AGENT_TOOL_SEMANTIC_SELECTOR_H
 

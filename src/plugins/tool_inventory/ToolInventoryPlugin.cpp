@@ -290,7 +290,9 @@ std::vector<ToolDefinition> ToolInventoryPlugin::ListTools() const {
                         {"type", "integer"},
                         {"description", "当 include_names=true 时，最多返回多少个工具名，默认 50，上限 500"}
                     }}
-                })
+                }),
+            "operations",
+            {"inventory", "tools", "diagnostics"}
         }
     };
 }

@@ -1,6 +1,6 @@
 // MCP client 内部共享工具。
 // 该头文件只供 client 实现内部复用，集中封装 pipe 读写、JSON-RPC 解析、
-// 子进程生命周期管理和端口分配等底层细节，避免两个 transport 重复实现。
+// 子进程生命周期管理等底层细节，避免 stdio 调试链路重复实现。
 #ifndef LOCAL_MCP_CLIENT_MCP_CLIENT_INTERNAL_H
 #define LOCAL_MCP_CLIENT_MCP_CLIENT_INTERNAL_H
 
@@ -13,10 +13,7 @@
 #include <utility>
 #include <vector>
 
-#include <arpa/inet.h>
 #include <fcntl.h>
-#include <netinet/in.h>
-#include <sys/socket.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -136,41 +133,18 @@ inline bool ParseToolDefinitions(const nlohmann::json& response,
         definition.name = tool["name"].get<std::string>();
         definition.description = tool.value("description", "");
         definition.input_schema = tool.value("inputSchema", nlohmann::json::object());
+        definition.category = tool.value("category", "");
+        if (tool.contains("keywords") && tool["keywords"].is_array()) {
+            for (const auto& keyword : tool["keywords"]) {
+                if (keyword.is_string()) {
+                    definition.keywords.push_back(keyword.get<std::string>());
+                }
+            }
+        }
         tools.push_back(std::move(definition));
     }
 
     return true;
-}
-
-// 临时绑定回环地址上的随机端口，用于为本地 HTTP server 分配监听端口。
-inline int AllocatePort(std::string& error_message) {
-    const int sock = ::socket(AF_INET, SOCK_STREAM, 0);
-    if (sock < 0) {
-        error_message = std::string("Failed to create socket: ") + std::strerror(errno);
-        return 0;
-    }
-
-    sockaddr_in address {};
-    address.sin_family = AF_INET;
-    address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-    address.sin_port = 0;
-
-    if (::bind(sock, reinterpret_cast<sockaddr*>(&address), sizeof(address)) != 0) {
-        error_message = std::string("Failed to bind socket: ") + std::strerror(errno);
-        ::close(sock);
-        return 0;
-    }
-
-    socklen_t length = sizeof(address);
-    if (::getsockname(sock, reinterpret_cast<sockaddr*>(&address), &length) != 0) {
-        error_message = std::string("Failed to inspect socket: ") + std::strerror(errno);
-        ::close(sock);
-        return 0;
-    }
-
-    const int port = ntohs(address.sin_port);
-    ::close(sock);
-    return port;
 }
 
 // 非阻塞探测子进程是否提前退出，用于启动阶段健康检查。

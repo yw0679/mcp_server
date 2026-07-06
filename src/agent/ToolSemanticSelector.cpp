@@ -42,7 +42,21 @@ std::string BuildEmbeddingsPath(const std::string& base_url) {
 
 // 按固定模板构造工具的 embedding 文档，只保留名称和描述。
 std::string BuildToolDocument(const ToolDefinition& tool) {
-    return tool.name + "\n" + tool.description;
+    std::ostringstream document;
+    document << tool.name << "\n" << tool.description;
+    if (!tool.category.empty()) {
+        document << "\ncategory: " << tool.category;
+    }
+    if (!tool.keywords.empty()) {
+        document << "\nkeywords: ";
+        for (size_t i = 0; i < tool.keywords.size(); ++i) {
+            if (i > 0U) {
+                document << ", ";
+            }
+            document << tool.keywords[i];
+        }
+    }
+    return document.str();
 }
 
 // 对向量做 L2 归一化，便于后续直接用点积计算余弦相似度。
@@ -313,9 +327,9 @@ bool ToolSemanticSelector::EnsureIndexReady(std::string& error_message) {
     if (index_ready_) {
         return true;
     }
-    if (config_.embedding_model.empty()) {
+    if (config_.embedding_model.empty() || config_.base_url.empty()) {
         error_message =
-            "Tool retrieval requires LOCAL_MCP_LLM_EMBEDDING_MODEL.";
+            "Tool retrieval requires both embedding_model and base_url.";
         return false;
     }
 

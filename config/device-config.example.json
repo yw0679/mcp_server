@@ -1,0 +1,13 @@
+{
+  "device_id": "demo-board-01",
+  "report_interval_sec": 30,
+  "log_level": "info",
+  "network": {
+    "hostname": "demo-board-01",
+    "port": 8080
+  },
+  "features": {
+    "telemetry": true,
+    "config_apply": true
+  }
+}

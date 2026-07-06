@@ -109,11 +109,18 @@ json BuildServerDiscoverResult() {
 json BuildToolsResult(const std::vector<local_mcp::ToolDefinition>& tools) {
     json tool_array = json::array();
     for (const auto& tool : tools) {
-        tool_array.push_back({
+        json tool_json = {
             {"name", tool.name},
             {"description", tool.description},
             {"inputSchema", tool.input_schema}
-        });
+        };
+        if (!tool.category.empty()) {
+            tool_json["category"] = tool.category;
+        }
+        if (!tool.keywords.empty()) {
+            tool_json["keywords"] = tool.keywords;
+        }
+        tool_array.push_back(std::move(tool_json));
     }
 
     return {

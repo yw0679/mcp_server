@@ -17,6 +17,11 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    if (options.print_version) {
+        std::cout << local_mcp::GetServerVersionString() << "\n";
+        return 0;
+    }
+
     local_mcp::ApplyRuntimeEnvironment(options);
 
     local_mcp::PluginRegistry registry;

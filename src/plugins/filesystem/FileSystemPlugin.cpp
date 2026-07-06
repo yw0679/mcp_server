@@ -31,7 +31,7 @@ std::vector<ToolDefinition> FileSystemPlugin::ListTools() const {
     return {
         {
             "list_directory",
-            "列出指定目录下的直接子项，适合查看某个目录里有哪些文件或文件夹。",
+            "列出指定目录下的直接子项，适合做日志目录巡检、诊断文件检查和配置目录确认。",
             BuildObjectSchema(
                 {
                     {"path", {
@@ -47,11 +47,13 @@ std::vector<ToolDefinition> FileSystemPlugin::ListTools() const {
                         {"description", "最多返回多少项，默认 50，上限 200"}
                     }}
                 },
-                json::array({"path"}))
+                json::array({"path"})),
+            "filesystem",
+            {"logs", "diagnostics", "directory", "files"}
         },
         {
             "find_files",
-            "按文件名在当前主机上递归搜索文件或目录。",
+            "按文件名在当前主机上递归搜索文件或目录，适合定位配置、日志和故障现场文件。",
             BuildObjectSchema(
                 {
                     {"name", {
@@ -75,11 +77,13 @@ std::vector<ToolDefinition> FileSystemPlugin::ListTools() const {
                         {"description", "最多返回的匹配数量，默认 20，上限 50"}
                     }}
                 },
-                json::array({"name"}))
+                json::array({"name"})),
+            "filesystem",
+            {"logs", "config", "diagnostics", "search"}
         },
         {
             "read_file",
-            "读取一个文本文件的内容，返回带行号的片段。",
+            "读取一个文本文件的内容，返回带行号的片段，适合检查配置和诊断日志。",
             BuildObjectSchema(
                 {
                     {"path", {
@@ -95,7 +99,9 @@ std::vector<ToolDefinition> FileSystemPlugin::ListTools() const {
                         {"description", "最多返回多少行，默认 200，上限 500"}
                     }}
                 },
-                json::array({"path"}))
+                json::array({"path"})),
+            "filesystem",
+            {"logs", "config", "diagnostics", "read"}
         }
     };
 }

@@ -10,12 +10,20 @@ target_link_libraries(local_mcp_server_http PRIVATE
     cpphttplib
     Threads::Threads
 )
+local_mcp_apply_defaults(local_mcp_server_http)
 
 local_mcp_enable_cpphttplib_runtime(local_mcp_server_http)
 local_mcp_enable_dynamic_plugin_runtime(
     local_mcp_server_http
-    local_mcp_plugin_calculator
     local_mcp_plugin_filesystem
-    local_mcp_plugin_experiment
+    local_mcp_plugin_device_status
+    local_mcp_plugin_device_config
     local_mcp_plugin_tool_inventory
+)
+
+install(TARGETS local_mcp_server_http RUNTIME DESTINATION bin)
+install(FILES
+    "${LOCAL_MCP_CPPHTTPLIB_LIBRARY_PATH}"
+    "${LOCAL_MCP_CPPHTTPLIB_SONAME_PATH}"
+    DESTINATION bin
 )
