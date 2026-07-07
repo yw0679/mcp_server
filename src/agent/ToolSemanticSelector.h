@@ -19,11 +19,21 @@ struct ToolSemanticSelectorConfig {
     std::string cache_path;
 };
 
+struct ToolSemanticMatch {
+    ToolDefinition tool;
+    double score = 0.0;
+};
+
 class ToolSemanticSelector {
 public:
     explicit ToolSemanticSelector(ToolSemanticSelectorConfig config);
 
     void ResetTools(std::vector<ToolDefinition> tools);
+
+    bool SelectToolMatches(const std::string& prompt,
+                           int top_k,
+                           std::vector<ToolSemanticMatch>& matches,
+                           std::string& error_message);
 
     bool SelectTools(const std::string& prompt,
                      int top_k,

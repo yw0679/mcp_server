@@ -18,6 +18,7 @@ local_mcp_enable_dynamic_plugin_runtime(
     local_mcp_plugin_filesystem
     local_mcp_plugin_device_status
     local_mcp_plugin_device_config
+    local_mcp_plugin_environment_sensor
     local_mcp_plugin_tool_inventory
 )
 

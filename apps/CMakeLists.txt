@@ -12,3 +12,7 @@ endif()
 if(BUILD_DEBUG_CHAT_CLI)
     add_subdirectory(chat_cli)
 endif()
+
+if(BUILD_SEMANTIC_PROXY)
+    add_subdirectory(proxy_stdio)
+endif()

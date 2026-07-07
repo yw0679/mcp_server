@@ -10,10 +10,15 @@ option(BUILD_STDIO_SERVER "Build the stdio MCP server." ON)
 option(BUILD_HTTP_SERVER "Build the HTTP MCP server." ON)
 option(BUILD_DEBUG_CHAT_CLI "Build the stdio debug CLI." ON)
 option(BUILD_SEMANTIC_RETRIEVAL "Build the semantic retrieval module." ON)
+option(BUILD_SEMANTIC_PROXY "Build the stdio semantic proxy." ON)
 option(LOCAL_MCP_ENABLE_TESTS "Build tests with CTest." ON)
 option(LOCAL_MCP_WARNINGS_AS_ERRORS "Treat compiler warnings as errors." ON)
 option(LOCAL_MCP_ENABLE_ASAN "Enable AddressSanitizer for supported compilers." OFF)
 option(LOCAL_MCP_ENABLE_UBSAN "Enable UndefinedBehaviorSanitizer for supported compilers." OFF)
+
+if(BUILD_SEMANTIC_PROXY AND NOT BUILD_SEMANTIC_RETRIEVAL)
+    message(FATAL_ERROR "BUILD_SEMANTIC_PROXY requires BUILD_SEMANTIC_RETRIEVAL=ON")
+endif()
 
 add_compile_definitions(
     LOCAL_MCP_VERSION="${PROJECT_VERSION}"

@@ -263,10 +263,29 @@ void ToolSemanticSelector::ResetTools(std::vector<ToolDefinition> tools) {
 
 // 保证工具索引存在，再为当前问题生成 query embedding 并返回 Top-K 工具。
 bool ToolSemanticSelector::SelectTools(const std::string& prompt,
-                                      int top_k,
-                                      std::vector<ToolDefinition>& selected_tools,
-                                      std::string& error_message) {
+                                       int top_k,
+                                       std::vector<ToolDefinition>& selected_tools,
+                                       std::string& error_message) {
     selected_tools.clear();
+
+    std::vector<ToolSemanticMatch> matches;
+    if (!SelectToolMatches(prompt, top_k, matches, error_message)) {
+        return false;
+    }
+
+    selected_tools.reserve(matches.size());
+    for (auto& match : matches) {
+        selected_tools.push_back(std::move(match.tool));
+    }
+    return true;
+}
+
+bool ToolSemanticSelector::SelectToolMatches(
+    const std::string& prompt,
+    int top_k,
+    std::vector<ToolSemanticMatch>& matches,
+    std::string& error_message) {
+    matches.clear();
 
     if (!EnsureIndexReady(error_message)) {
         return false;
@@ -314,10 +333,13 @@ bool ToolSemanticSelector::SelectTools(const std::string& prompt,
               });
 
     const int limited_top_k = std::max(1, std::min(top_k, static_cast<int>(tools_.size())));
-    selected_tools.reserve(static_cast<size_t>(limited_top_k));
+    matches.reserve(static_cast<size_t>(limited_top_k));
     for (int i = 0; i < limited_top_k; ++i) {
-        const ToolDefinition& tool = tools_[ranked[static_cast<size_t>(i)].second];
-        selected_tools.push_back(tool);
+        const auto& entry = ranked[static_cast<size_t>(i)];
+        matches.push_back({
+            tools_[entry.second],
+            entry.first
+        });
     }
     return true;
 }

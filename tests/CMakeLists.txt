@@ -5,10 +5,12 @@ add_executable(local_mcp_tests
     test_main.cpp
     ../src/plugins/device_config/DeviceConfigPlugin.cpp
     ../src/plugins/device_status/DeviceStatusPlugin.cpp
+    ../src/plugins/environment_sensor/EnvironmentSensorPlugin.cpp
 )
 
 target_include_directories(local_mcp_tests PRIVATE
     ${PROJECT_SOURCE_DIR}/src/agent
+    ${PROJECT_SOURCE_DIR}/src/proxy
 )
 
 target_link_libraries(local_mcp_tests PRIVATE
@@ -21,6 +23,14 @@ target_link_libraries(local_mcp_tests PRIVATE
 if(BUILD_SEMANTIC_RETRIEVAL)
     target_link_libraries(local_mcp_tests PRIVATE local_mcp_semantic)
     target_compile_definitions(local_mcp_tests PRIVATE LOCAL_MCP_HAS_SEMANTIC=1)
+endif()
+
+if(BUILD_SEMANTIC_PROXY)
+    target_link_libraries(local_mcp_tests PRIVATE local_mcp_proxy)
+    target_compile_definitions(local_mcp_tests PRIVATE
+        LOCAL_MCP_HAS_PROXY=1
+        LOCAL_MCP_TEST_PROXY_STDIO_PATH="$<TARGET_FILE:semantic_proxy_stdio>"
+    )
 endif()
 
 if(BUILD_STDIO_SERVER)
