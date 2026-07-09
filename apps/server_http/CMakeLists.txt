@@ -23,8 +23,3 @@ local_mcp_enable_dynamic_plugin_runtime(
 )
 
 install(TARGETS local_mcp_server_http RUNTIME DESTINATION bin)
-install(FILES
-    "${LOCAL_MCP_CPPHTTPLIB_LIBRARY_PATH}"
-    "${LOCAL_MCP_CPPHTTPLIB_SONAME_PATH}"
-    DESTINATION bin
-)
