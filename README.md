@@ -81,7 +81,7 @@ Cherry Studio / AI / 上位机
   MCP / JSON-RPC 请求处理
 - `src/plugins`
   设备工具、文件工具和运维辅助插件
-- `src/agent`
+- `src/retrieval`
   语义检索模块
 - `src/proxy`
   语义代理、下游 MCP 适配和启动参数解析
@@ -134,13 +134,17 @@ curl http://127.0.0.1:3000/healthz
 
 ### 4. 启动语义检索代理
 
+项目根目录的 `.env.local` 用于保存本机配置和 API 密钥，该文件已被
+`.gitignore` 排除。按以下环境变量配置 SiliconFlow Embeddings API，然后直接启动：
+
 ```bash
-./build/apps/proxy_stdio/semantic_proxy_stdio \
-  --downstream-transport=stdio \
-  --downstream-stdio-path=./build/apps/server_stdio/local_mcp_server_stdio \
-  --embedding-base-url=http://127.0.0.1:8000 \
-  --embedding-model=text-embedding-3-small
+./build/apps/proxy_stdio/semantic_proxy_stdio
 ```
+
+当前示例使用 `https://api.siliconflow.cn/v1/embeddings` 和
+`Qwen/Qwen3-Embedding-4B`。程序会向配置的 base URL 自动补全
+`/v1/embeddings`，并通过 Bearer Token 鉴权。不要把真实 API 密钥写入
+README 或提交到 Git。
 
 代理对上只暴露：
 
@@ -190,12 +194,49 @@ curl http://127.0.0.1:3000/healthz
 - `get_environment_status`
 - `get_environment_alert`
 
-工具默认读取 `/dev/i2c-1`，并自动探测 `0x44` / `0x45` 地址。
-如果要在容器里运行，需要把板端 I2C 设备透传给容器，例如：
+工具默认读取 Orange Pi 5 `i2c3-m0` 对应的 `/dev/i2c-3`，并自动探测 `0x44` / `0x45` 地址。
+
+### Orange Pi 5 26pin 接线与验证
+
+本项目在 Orange Pi 5 上使用 `i2c3-m0` 接入 SHT30。按照官方用户手册，接线如下：
+
+| SHT30 引脚 | Orange Pi 5 26pin 物理引脚 |
+| --- | --- |
+| VCC | 1（3.3V） |
+| GND | 6（GND） |
+| SDA | 21（i2c3-m0 SDA） |
+| SCL | 19（i2c3-m0 SCL） |
+
+SHT30 的 I2C 信号应使用 3.3V 电平，不要将模块供电或上拉接到 5V。
+
+系统需要启用 `i2c3-m0` 设备树覆盖层。在 Orange Pi Ubuntu 镜像中，确认
+`/boot/orangepiEnv.txt` 包含以下配置；已有其他覆盖层时，用空格与它们分隔：
+
+```text
+overlays=i2c3-m0
+```
+
+重启后，先确认总线和传感器地址：
+
+```bash
+ls -l /dev/i2c-3
+sudo i2cdetect -y -r 3
+```
+
+扫描结果应在 `0x44` 或 `0x45` 出现设备地址。若没有发现地址，先检查 SDA/SCL
+是否接反、VCC/GND 是否正确，以及设备树覆盖层是否已在重启后生效。
+
+如需切换到其他 I2C 总线，可在调用时显式传入设备路径：
+
+```text
+call get_environment_status {"device":"/dev/i2c-3"}
+```
+
+如果要在容器里运行，需要把板端 I2C 设备透传给容器：
 
 ```bash
 docker run --rm -it \
-  --device /dev/i2c-1:/dev/i2c-1 \
+  --device /dev/i2c-3:/dev/i2c-3 \
   your-image
 ```
 

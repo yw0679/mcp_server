@@ -18,7 +18,7 @@
 using json = nlohmann::json;
 namespace fs = std::filesystem;
 
-namespace local_mcp::agent {
+namespace local_mcp::retrieval {
 namespace {
 
 constexpr int kToolEmbeddingCacheVersion = 1;
@@ -496,4 +496,4 @@ bool ToolSemanticSelector::FetchEmbeddings(
     return true;
 }
 
-}  // namespace local_mcp::agent
+}  // namespace local_mcp::retrieval

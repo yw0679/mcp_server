@@ -334,7 +334,7 @@ std::unique_ptr<DownstreamMcpClient> CreateDownstreamMcpClient(
     return nullptr;
 }
 
-agent::ToolSemanticSelectorConfig BuildSelectorConfig(
+retrieval::ToolSemanticSelectorConfig BuildSelectorConfig(
     const ProxyServerOptions& options) {
     return {
         options.embedding_base_url,

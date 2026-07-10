@@ -3,7 +3,7 @@ add_executable(semantic_proxy_stdio
 )
 
 target_include_directories(semantic_proxy_stdio PRIVATE
-    ${PROJECT_SOURCE_DIR}/src/agent
+    ${PROJECT_SOURCE_DIR}/src/retrieval
     ${PROJECT_SOURCE_DIR}/src/proxy
 )
 
