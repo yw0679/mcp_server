@@ -366,7 +366,7 @@ bool SemanticProxyServer::HandleDiscoverTools(const json& arguments,
         top_k = arguments["top_k"].get<int>();
     }
 
-    std::vector<agent::ToolSemanticMatch> matches;
+    std::vector<retrieval::ToolSemanticMatch> matches;
     if (!selector_.SelectToolMatches(arguments["query"].get<std::string>(),
                                      static_cast<int>(downstream_tools_.size()),
                                      matches,
