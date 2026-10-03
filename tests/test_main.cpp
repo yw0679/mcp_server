@@ -362,13 +362,15 @@ void TestEnvironmentSensorPlugin() {
     local_mcp::ToolCallResult result;
     Require(plugin.CallTool(
                 "get_environment_status",
-                json{{"device", "/dev/i2c-1"}},
+                json::object(),
                 result),
             "get_environment_status should execute.");
     Require(!result.is_error, "mock environment status should succeed.");
     json payload = json::parse(result.text);
     Require(payload["sensor"]["address"] == "0x44",
             "mock environment status should auto-detect default address.");
+    Require(payload["sensor"]["bus_device"] == "/dev/i2c-3",
+            "mock environment status should use the Orange Pi I2C3 default bus.");
     RequireNear(payload["measurement"]["temperature_c"].get<double>(),
                 25.0,
                 0.01,
@@ -381,7 +383,6 @@ void TestEnvironmentSensorPlugin() {
     Require(plugin.CallTool(
                 "get_environment_alert",
                 json{
-                    {"device", "/dev/i2c-1"},
                     {"thresholds", {
                         {"temperature_max_c", 24.0},
                         {"humidity_max_pct", 40.0}
@@ -425,7 +426,7 @@ void TestEnvironmentSensorPlugin() {
 
 void TestSemanticSelectorRequiresEmbeddingConfig() {
 #ifdef LOCAL_MCP_HAS_SEMANTIC
-    local_mcp::agent::ToolSemanticSelector selector({});
+    local_mcp::retrieval::ToolSemanticSelector selector({});
     selector.ResetTools({
         {"get_device_status",
          "读取板子 CPU、内存、网络和进程状态。",

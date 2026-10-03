@@ -1,6 +1,6 @@
 # src 聚合构建入口。
 # 该文件负责定义核心库、调试客户端库和语义检索模块，
-# 并把 core、mcp、agent、client、plugins 等模块拆到各自子目录维护。
+# 并把 core、mcp、retrieval、client、plugins 等模块拆到各自子目录维护。
 add_library(local_mcp_core STATIC)
 target_include_directories(local_mcp_core
     PUBLIC
@@ -29,19 +29,19 @@ target_link_libraries(local_mcp_client
 local_mcp_apply_defaults(local_mcp_client)
 
 if(BUILD_SEMANTIC_RETRIEVAL)
-    add_library(local_mcp_semantic STATIC)
-    target_include_directories(local_mcp_semantic
+    add_library(local_mcp_retrieval STATIC)
+    target_include_directories(local_mcp_retrieval
         PUBLIC
             ${PROJECT_SOURCE_DIR}/include
             ${PROJECT_SOURCE_DIR}/third_party
     )
-    target_link_libraries(local_mcp_semantic
+    target_link_libraries(local_mcp_retrieval
         PUBLIC
             local_mcp_core
             cpphttplib
             Threads::Threads
     )
-    local_mcp_apply_defaults(local_mcp_semantic)
+    local_mcp_apply_defaults(local_mcp_retrieval)
 endif()
 
 if(BUILD_SEMANTIC_PROXY)
@@ -51,7 +51,7 @@ if(BUILD_SEMANTIC_PROXY)
             ${PROJECT_SOURCE_DIR}/include
             ${PROJECT_SOURCE_DIR}/third_party
         PRIVATE
-            ${PROJECT_SOURCE_DIR}/src/agent
+            ${PROJECT_SOURCE_DIR}/src/retrieval
             ${PROJECT_SOURCE_DIR}/src/client
             ${PROJECT_SOURCE_DIR}/src/proxy
     )
@@ -59,7 +59,7 @@ if(BUILD_SEMANTIC_PROXY)
         PUBLIC
             local_mcp_core
             local_mcp_client
-            local_mcp_semantic
+            local_mcp_retrieval
             cpphttplib
             Threads::Threads
     )
@@ -70,7 +70,7 @@ add_subdirectory(core)
 add_subdirectory(mcp)
 add_subdirectory(client)
 if(BUILD_SEMANTIC_RETRIEVAL)
-    add_subdirectory(agent)
+    add_subdirectory(retrieval)
 endif()
 if(BUILD_SEMANTIC_PROXY)
     add_subdirectory(proxy)

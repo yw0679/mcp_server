@@ -1,46 +1,50 @@
 include_guard(GLOBAL)
 
 find_package(Threads REQUIRED)
+find_package(OpenSSL REQUIRED)
 
-set(LOCAL_MCP_CPPHTTPLIB_LIBRARY_PATH
-    "${PROJECT_SOURCE_DIR}/third_party/cpp-httplib/lib/libcpp-httplib.so.0.10.3"
+set(LOCAL_MCP_CPPHTTPLIB_INCLUDE_DIR "${PROJECT_SOURCE_DIR}/third_party")
+
+# cpp-httplib is header-only. Each target that uses it compiles the methods
+# it needs from the header. This INTERFACE library provides the include path
+# and required link dependencies.
+add_library(cpphttplib INTERFACE)
+target_include_directories(cpphttplib
+    INTERFACE "${LOCAL_MCP_CPPHTTPLIB_INCLUDE_DIR}"
 )
-
-set(LOCAL_MCP_CPPHTTPLIB_SONAME_PATH
-    "${PROJECT_SOURCE_DIR}/third_party/cpp-httplib/lib/libcpp-httplib.so.0"
+target_compile_definitions(cpphttplib
+    INTERFACE CPPHTTPLIB_OPENSSL_SUPPORT
 )
-
-add_library(cpphttplib SHARED IMPORTED GLOBAL)
-set_target_properties(cpphttplib PROPERTIES
-    IMPORTED_LOCATION "${LOCAL_MCP_CPPHTTPLIB_LIBRARY_PATH}"
-    INTERFACE_INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/third_party"
+target_link_libraries(cpphttplib
+    INTERFACE
+        Threads::Threads
+        OpenSSL::SSL OpenSSL::Crypto brotlienc brotlidec
 )
 
 function(local_mcp_enable_cpphttplib_runtime target_name)
-    set_target_properties("${target_name}" PROPERTIES BUILD_RPATH "$ORIGIN")
-
-    add_custom_command(TARGET "${target_name}" POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${LOCAL_MCP_CPPHTTPLIB_LIBRARY_PATH}"
-            $<TARGET_FILE_DIR:${target_name}>
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${LOCAL_MCP_CPPHTTPLIB_SONAME_PATH}"
-            $<TARGET_FILE_DIR:${target_name}>
-    )
+    # Header-only library means no runtime .so to copy.
 endfunction()
 
 function(local_mcp_enable_dynamic_plugin_runtime target_name)
-    add_custom_command(TARGET "${target_name}" POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory
-            $<TARGET_FILE_DIR:${target_name}>/plugins
-    )
-
+    # 为每个插件创建一个拷贝专用的自定义 target。
+    # 避免使用 $<TARGET_FILE_DIR:${target_name}> — 那会产生对服务
+    # 器目标的隐式依赖，导致循环。改用 CMAKE_CURRENT_BINARY_DIR
+    # 定位输出目录（调用者 CMakeLists.txt 的构建根）。
+    # 服务器通过 add_dependencies 依赖于这些拷贝 target，
+    # 构建服务器时它们总会执行，copy_if_different 保证只在文件
+    # 真实变化时才写入。
     foreach(plugin_target IN LISTS ARGN)
-        add_custom_command(TARGET "${target_name}" POST_BUILD
+        set(copy_target "${target_name}_plugin_${plugin_target}")
+        add_custom_target("${copy_target}"
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+                "${CMAKE_CURRENT_BINARY_DIR}/plugins"
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                $<TARGET_FILE:${plugin_target}>
-                $<TARGET_FILE_DIR:${target_name}>/plugins
+                "$<TARGET_FILE:${plugin_target}>"
+                "${CMAKE_CURRENT_BINARY_DIR}/plugins/$<TARGET_FILE_NAME:${plugin_target}>"
+            DEPENDS "${plugin_target}"
+            COMMENT "Copying $<TARGET_FILE_NAME:${plugin_target}> to plugins/"
         )
+        add_dependencies("${target_name}" "${copy_target}")
     endforeach()
 endfunction()
 

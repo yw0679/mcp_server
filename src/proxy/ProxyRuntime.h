@@ -31,7 +31,7 @@ std::unique_ptr<DownstreamMcpClient> CreateDownstreamMcpClient(
     const ProxyServerOptions& options,
     std::string& error_message);
 
-agent::ToolSemanticSelectorConfig BuildSelectorConfig(
+retrieval::ToolSemanticSelectorConfig BuildSelectorConfig(
     const ProxyServerOptions& options);
 
 std::string GetProxyVersionString();

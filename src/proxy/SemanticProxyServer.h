@@ -12,7 +12,7 @@
 namespace local_mcp::proxy {
 
 struct SemanticProxyServerConfig {
-    agent::ToolSemanticSelectorConfig selector_config;
+    retrieval::ToolSemanticSelectorConfig selector_config;
     int top_k_default = 5;
 };
 
@@ -43,7 +43,7 @@ private:
 
     std::unique_ptr<DownstreamMcpClient> downstream_client_;
     SemanticProxyServerConfig config_;
-    agent::ToolSemanticSelector selector_;
+    retrieval::ToolSemanticSelector selector_;
     std::vector<ToolDefinition> downstream_tools_;
     std::size_t index_version_ = 0;
     std::string refreshed_at_;

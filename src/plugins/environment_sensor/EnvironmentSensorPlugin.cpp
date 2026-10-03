@@ -30,7 +30,7 @@ namespace {
 
 constexpr char kMockDataEnv[] = "LOCAL_MCP_SHT3X_MOCK_DATA_HEX";
 constexpr char kMockErrorEnv[] = "LOCAL_MCP_SHT3X_MOCK_ERROR";
-constexpr char kDefaultDevicePath[] = "/dev/i2c-1";
+constexpr char kDefaultDevicePath[] = "/dev/i2c-3";
 constexpr int kDefaultProbeAddresses[] = {0x44, 0x45};
 constexpr std::array<uint8_t, 2> kMeasureCommand = {0x24, 0x00};
 constexpr int kMeasurementDelayMs = 20;
@@ -752,7 +752,7 @@ std::vector<ToolDefinition> EnvironmentSensorPlugin::ListTools() const {
                 {
                     {"device", {
                         {"type", "string"},
-                        {"description", "I2C 设备文件路径，默认 /dev/i2c-1"}
+                        {"description", "I2C 设备文件路径，默认 /dev/i2c-3"}
                     }},
                     {"address", {
                         {"type", json::array({"integer", "string"})},
@@ -769,7 +769,7 @@ std::vector<ToolDefinition> EnvironmentSensorPlugin::ListTools() const {
                 {
                     {"device", {
                         {"type", "string"},
-                        {"description", "I2C 设备文件路径，默认 /dev/i2c-1"}
+                        {"description", "I2C 设备文件路径，默认 /dev/i2c-3"}
                     }},
                     {"address", {
                         {"type", json::array({"integer", "string"})},

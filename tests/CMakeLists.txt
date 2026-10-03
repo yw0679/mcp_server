@@ -9,7 +9,7 @@ add_executable(local_mcp_tests
 )
 
 target_include_directories(local_mcp_tests PRIVATE
-    ${PROJECT_SOURCE_DIR}/src/agent
+    ${PROJECT_SOURCE_DIR}/src/retrieval
     ${PROJECT_SOURCE_DIR}/src/proxy
 )
 
@@ -21,7 +21,7 @@ target_link_libraries(local_mcp_tests PRIVATE
 )
 
 if(BUILD_SEMANTIC_RETRIEVAL)
-    target_link_libraries(local_mcp_tests PRIVATE local_mcp_semantic)
+    target_link_libraries(local_mcp_tests PRIVATE local_mcp_retrieval)
     target_compile_definitions(local_mcp_tests PRIVATE LOCAL_MCP_HAS_SEMANTIC=1)
 endif()
 

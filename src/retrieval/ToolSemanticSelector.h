@@ -10,7 +10,7 @@
 
 #include "local_mcp/core/ToolPlugin.h"
 
-namespace local_mcp::agent {
+namespace local_mcp::retrieval {
 
 struct ToolSemanticSelectorConfig {
     std::string base_url;
@@ -54,6 +54,6 @@ private:
     bool index_ready_ = false;
 };
 
-}  // namespace local_mcp::agent
+}  // namespace local_mcp::retrieval
 
 #endif
